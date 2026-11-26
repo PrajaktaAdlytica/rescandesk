@@ -1,0 +1,124 @@
+{
+  "export_format_version": "1.0",
+  "data_classification": "DEMO · SIMULATED DATA",
+  "purpose": "Fictional technical image-quality review example",
+  "organization": "Marrowglass Imaging Lab",
+  "batch_id": "DEMO-B241",
+  "batch_date": "2026-11-18",
+  "exported_at": "2026-11-18T09:32:00Z",
+  "records": [
+    {
+      "data_classification": "DEMO · SIMULATED DATA",
+      "record_id": "DEMO-Q041",
+      "batch_id": "DEMO-B241",
+      "slide_id": "DEMO-S042",
+      "scanner": "Scanner A",
+      "scan_version": "v1",
+      "sources": [
+        {
+          "source_id": "SRC-A042-01",
+          "origin": "Fictional scanner focus alert",
+          "source_at": "2026-11-18T09:14:00Z",
+          "source_version": "v1",
+          "status": "Available",
+          "region": "R2"
+        },
+        {
+          "source_id": "SRC-A042-02",
+          "origin": "Simulated AI focus heatmap and original crop",
+          "source_at": "2026-11-18T09:15:00Z",
+          "source_version": "v1",
+          "status": "Available",
+          "region": "R2"
+        }
+      ],
+      "proposed_finding": {
+        "type": "Possible out-of-focus region",
+        "region": "R2",
+        "source_id": "SRC-A042-02"
+      },
+      "unresolved_gap": null,
+      "assigned_reviewer": {
+        "name": "Riley Sen",
+        "role": "Histology Technician"
+      },
+      "reviewed_decision": {
+        "status": "Recorded",
+        "outcome": "Rescan requested",
+        "priority": "High",
+        "reason": "Reviewer confirmed that both alerts refer to the same scan version and focus region.",
+        "recorded_at": "2026-11-18T09:25:00Z",
+        "handoff_owner": "Scanner A operator",
+        "rescan_status": "Awaiting lab follow-through"
+      },
+      "decision_history": [
+        {
+          "action": "Duplicate alerts merged",
+          "at": "2026-11-18T09:23:00Z",
+          "actor": "Riley Sen",
+          "retained_source_ids": ["SRC-A042-01", "SRC-A042-02"]
+        },
+        {
+          "action": "High-priority rescan request recorded",
+          "at": "2026-11-18T09:25:00Z",
+          "actor": "Riley Sen"
+        }
+      ],
+      "export_status": "Exported as fictional example"
+    },
+    {
+      "data_classification": "DEMO · SIMULATED DATA",
+      "record_id": "DEMO-Q042",
+      "batch_id": "DEMO-B241",
+      "slide_id": "DEMO-S053",
+      "scanner": "Scanner B",
+      "scan_version": "v1",
+      "sources": [
+        {
+          "source_id": "SRC-B053-01",
+          "origin": "Simulated AI coverage flag and original scan",
+          "source_at": "2026-11-18T09:19:00Z",
+          "source_version": "v1",
+          "status": "Available",
+          "region": "R4"
+        },
+        {
+          "source_id": "SRC-B053-02",
+          "origin": "Expected overview image",
+          "source_at": null,
+          "source_version": null,
+          "status": "Missing",
+          "region": "R4"
+        }
+      ],
+      "proposed_finding": {
+        "type": "Possible missed tissue",
+        "region": "R4",
+        "source_id": "SRC-B053-01"
+      },
+      "unresolved_gap": "Overview image unavailable. Coverage could not be confirmed.",
+      "assigned_reviewer": {
+        "name": "Riley Sen",
+        "role": "Histology Technician"
+      },
+      "reviewed_decision": {
+        "status": "Open",
+        "outcome": null,
+        "priority": null,
+        "reason": "Awaiting overview image for a technical decision.",
+        "recorded_at": "2026-11-18T09:29:00Z",
+        "handoff_owner": "Scanner B intake",
+        "rescan_status": null
+      },
+      "decision_history": [
+        {
+          "action": "Left open awaiting overview image",
+          "at": "2026-11-18T09:29:00Z",
+          "actor": "Riley Sen",
+          "missing_source_id": "SRC-B053-02"
+        }
+      ],
+      "export_status": "Exported as fictional example"
+    }
+  ]
+}
