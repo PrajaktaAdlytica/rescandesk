@@ -93,7 +93,7 @@ export function RoutingMap() {
 export function EvidencePlate(){
   const [mode,setMode]=useState('both');
   return <div className="atlas-plate">
-    <div className="plate-meta"><b>Scanner A · DEMO-S042</b><span>18 Nov 2026</span></div>
+    <div className="plate-meta"><b>Scanner A · DEMO-S042</b><span>18. 11. 2026</span></div>
     <div className="segmented" aria-label="Evidence comparison">{[['both','Compare'],['original','Original'],['overlay','Focus overlay']].map(([v, label])=><button type="button" key={v} aria-pressed={mode===v} onClick={()=>{setMode(v);track('reviewer_interaction',{action:'evidence_toggle',surface:'home'});}}>{label}</button>)}</div>
     <div className={'plate-images '+(mode==='both'?'':'plate-single')}>
       {mode!=='overlay'&&<Tissue caption="SRC-A042-01 · Original v1"/>}

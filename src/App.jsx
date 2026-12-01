@@ -8,10 +8,12 @@ import {DeskIcon,iconFor} from './Icons.jsx';
 import {ProductFeature} from './ProductPanels.jsx';
 import {HomeStory} from './HomeStory.jsx';
 
+import {annualPrice, CompanyAddress, FundingArticle, FundingNotice, fundingPath} from './CompanyNews.jsx';
+
 const productLinks=modules.map(m=>[m.name,'/products/'+m.slug]);
 const useLinks=scenarios.map(s=>[s.name,'/use-cases/'+s.slug]);
 const resources=[['Evaluation scorecard','/resources/evaluation-scorecard'],['Market sources','/resources/sources'],['Data and review governance','/trust']];
-const company=[['About','/about'],['Contact','/contact'],['Privacy','/privacy'],['Terms','/terms'],['Sign in','/sign-in']];
+const company=[['Company news',fundingPath],['About','/about'],['Contact','/contact'],['Privacy','/privacy'],['Terms','/terms'],['Sign in','/sign-in']];
 const pilotAction='Request a paid evaluation';
 const mainNav=[['Product','/platform',productLinks],['Use cases','/use-cases',useLinks],['Resources','/resources',resources],['Pricing','/pricing'],['Demo','/demo']];
 
@@ -83,7 +85,7 @@ function SiteHeader({dark=false}){
 
 function Footer(){
   const columns=[['Products',[['Platform','/platform'],...productLinks]],['Explore',[['Demo','/demo'],['Pricing','/pricing'],['Paid evaluation','/pilot'],...useLinks]],['Resources',resources],['Company',company]];
-  return <footer className="footer dark"><div className="container"><div className="footer-grid"><div className="footer-main"><Logo dark/><p>Technical slide quality review for digital pathology operations.</p></div>
+  return <footer className="footer dark"><div className="container"><div className="footer-grid"><div className="footer-main"><Logo dark/><p>Technical slide quality review for digital pathology operations.</p><CompanyAddress/></div>
   {columns.map(([title, links])=><div key={title} className="footer-group"><h2>{title}</h2>{links.map(([label,href])=><a key={href} href={href}><DeskIcon name={iconFor(href)} size={15}/>{label}</a>)}</div>)}</div>
   <div className="footer-end"><span>© 2026 RescanDesk</span><span>Research-stage concept</span></div></div></footer>;
 }
@@ -106,7 +108,7 @@ function Hero(){
       <span className="hero-region-label">SCANNER A · R2</span>
       <div className="hero-trace"/>
     </div>
-    <div className="container hero-content">
+    <div className="container hero-content"><FundingNotice/>
       <p className="eyebrow hero-category" data-hero-copy>Digital pathology operations</p>
       <h1 id="hero-heading" data-hero-copy>Give a <span className="nowrap">mixed-scanner</span> lab one queue for deciding what needs a rescan.</h1>
       <p className="hero-intro" data-hero-copy>Compare slide quality alerts, inspect the evidence, and record the lab’s decision.</p>
@@ -124,8 +126,8 @@ function Scenarios({detail=false}){
 }
 
 function PricingCards(){
-  return <div className="pricing-grid"><article className="price-card price-dark" data-reveal="left"><div className="price-icon"><ClipboardText size={24}/></div><span className="eyebrow">Rescan Queue · First evaluation</span><h3>Paid retrospective</h3><div className="price">Scoped quote</div><p>One workflow. Two scanners. Up to 1,000 authorized historical scans reviewed against the lab baseline.</p><PilotLink theme="bone" label="Discuss pilot scope" surface="pricing"/></article>
-  <article className="price-card" data-reveal="down"><div className="price-icon"><Buildings size={24}/></div><span className="eyebrow">Proposed annual lab license</span><h3>Annual rollout</h3><div className="price">$48,000 <small>USD / year</small></div><p>Pricing hypothesis for discovery. Scope depends on scanner count or image volume. Each additional module is scoped separately.</p><a href="/pricing" className="text-link">See commercial scope</a></article></div>;
+  return <div className="pricing-grid"><article className="price-card price-dark" data-reveal="left"><div className="price-icon"><ClipboardText size={24}/></div><span className="eyebrow">Rescan Queue · First evaluation</span><h3>Paid retrospective</h3><div className="price">Scoped quote in CZK</div><p>One workflow. Two scanners. Up to 1,000 authorized historical scans reviewed against the lab baseline.</p><PilotLink theme="bone" label="Discuss pilot scope" surface="pricing"/></article>
+  <article className="price-card" data-reveal="down"><div className="price-icon"><Buildings size={24}/></div><span className="eyebrow">Proposed annual lab license</span><h3>Annual rollout</h3><div className="price">{annualPrice} <small>/ year</small></div><p>Pricing hypothesis for discovery. Scope depends on scanner count or image volume. Each additional module is scoped separately.</p><a href="/pricing" className="text-link">See commercial scope</a></article></div>;
 }
 
 function FAQs(){return <div className="faq">{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>;}
@@ -172,7 +174,7 @@ export function Home(){
 
 function SubHero({label,title,desc,visual,children,dark=false}){
   return <section className={'subhero '+(dark?'dark':'')}><div className={'container '+(visual?'split':'narrow')}>
-    <div data-reveal="left"><p className="eyebrow">{label}</p><h1>{title}</h1><p>{desc}</p>{children}</div>{visual&&<div data-reveal="right">{visual}</div>}
+    <div data-reveal="left"><FundingNotice/><p className="eyebrow">{label}</p><h1>{title}</h1><p>{desc}</p>{children}</div>{visual&&<div data-reveal="right">{visual}</div>}
   </div></section>;
 }
 
@@ -228,7 +230,7 @@ function InfoPage({path}){const [label,title,desc]=info[path];return <><SubHero 
 
 function CommercialPage({path}){
   if(path==='/pricing')return <><SubHero label="Pricing" title="A paid evaluation with a defined scope." desc="Start with Rescan Queue on one mixed-scanner retrospective. Agree on the evidence, scope and fee before work begins."><PilotLink label="Discuss pilot scope"/></SubHero><section className="section container"><PricingCards/><div className="section-narrow"><FAQs/></div></section></>;
-  return <SubHero label={path==='/pilot'?'Paid evaluation':path==='/sign-in'?'Workspace':'Contact'} title={path==='/pilot'?'Compare Rescan Queue with the process your lab uses today.':path==='/sign-in'?'Sign in to your lab workspace.':'Tell us how your lab reviews scans today.'} desc={path==='/pilot'?'Bring two scanners, a workflow owner, a data owner, and a technical reviewer. Pilot fee is scoped separately. The annual license hypothesis is US$48,000.':path==='/sign-in'?'Workspace access is by invitation. Explore the public demo or preview an access request.':'Ask about the evaluation, share feedback, or discuss a possible integration.'} visual={<IntakeForm kind={path==='/pilot'?'pilot':path==='/sign-in'?'signin':'contact'}/>}><a className="text-link" href={path==='/pilot'?'/resources/evaluation-scorecard':'/demo'}>{path==='/pilot'?'Review the scorecard':'Explore the public demo'}</a></SubHero>;
+  return <SubHero label={path==='/pilot'?'Paid evaluation':path==='/sign-in'?'Workspace':'Contact'} title={path==='/pilot'?'Compare Rescan Queue with the process your lab uses today.':path==='/sign-in'?'Sign in to your lab workspace.':'Tell us how your lab reviews scans today.'} desc={path==='/pilot'?'Bring two scanners, a workflow owner, a data owner, and a technical reviewer. The pilot is quoted separately in CZK. The proposed annual license is '+annualPrice+'.':path==='/sign-in'?'Workspace access is by invitation. Explore the public demo or preview an access request.':'Ask about the evaluation, share feedback, or discuss a possible integration.'} visual={<IntakeForm kind={path==='/pilot'?'pilot':path==='/sign-in'?'signin':'contact'}/>}><a className="text-link" href={path==='/pilot'?'/resources/evaluation-scorecard':'/demo'}>{path==='/pilot'?'Review the scorecard':'Explore the public demo'}</a>{path==='/contact'&&<CompanyAddress/>}</SubHero>;
 }
 
 function ResourcePage({path}){
@@ -247,9 +249,10 @@ export function App(){
   const scenario=scenarios.find(s=>path==='/use-cases/'+s.slug);
   const home=path==='/';
   useMotion(path);
-  useEffect(()=>{document.title=(home?'RescanDesk · Technical slide quality review':(product?.name||({'/demo/rescan-queue':'Rescan Queue','/demo/buyer-account':'Demo buyer account','/pilot':'Paid evaluation','/demo':'Fictional demo'}[path])||path.split('/').pop().replaceAll('-',' ').replace(/^./,x=>x.toUpperCase()))+' · RescanDesk');},[path,home,product?.name]);
+  useEffect(()=>{document.title=(home?'RescanDesk · Technical slide quality review':(product?.name||({'/demo/rescan-queue':'Rescan Queue','/demo/buyer-account':'Demo buyer account',[fundingPath]:'RedQueen Fund investment','/pilot':'Paid evaluation','/demo':'Fictional demo'}[path])||path.split('/').pop().replaceAll('-',' ').replace(/^./,x=>x.toUpperCase()))+' · RescanDesk');},[path,home,product?.name]);
   let page;
   if(home)page=<Home/>;
+  else if(path===fundingPath)page=<FundingArticle/>;
   else if(product)page=<ProductPage product={product}/>;
   else if(path==='/platform')page=<Platform/>;
   else if(scenario||path==='/use-cases')page=<UseCases scenario={scenario}/>;

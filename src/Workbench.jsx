@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { ArrowsMerge, CheckCircle, Clock, DownloadSimple, ListBullets, Scan, WarningCircle } from '@phosphor-icons/react';
 import { DeskIcon } from './Icons.jsx';
 import { EvidencePlate, simulated, Tissue, track } from './visuals.jsx';
+import {FundingNotice} from './CompanyNews.jsx';
 import fixture from './sample-export.json';
 
 const initial = [
   {outcome:null, priority:'Normal', merged:false, history:[]},
   {outcome:null, priority:'Normal', merged:false, history:[]}
 ];
-const DateLabel = 'Batch DEMO-B241 · 18 Nov 2026';
+const DateLabel = 'Batch DEMO-B241 · 18. 11. 2026';
 
 export function QueuePreview(){
   return <div className="queue-preview">
@@ -88,7 +89,7 @@ export function Workbench(){
     choose(0);setFilter('All cases');setNotice('Fictional batch reset');
   }
   return <div className="workbench">
-    <div className="workbench-head"><div><span className="eyebrow">{simulated}</span><h1>Rescan Queue</h1><p>{DateLabel}</p></div><div className="row-actions"><button className="button outline" type="button" onClick={reset}>Reset demo</button><button className="button primary" type="button" onClick={download}><DownloadSimple size={17}/> Export case</button></div></div>
+    <div className="workbench-head"><div><FundingNotice/><span className="eyebrow">{simulated}</span><h1>Rescan Queue</h1><p>{DateLabel}</p></div><div className="row-actions"><button className="button outline" type="button" onClick={reset}>Reset demo</button><button className="button primary" type="button" onClick={download}><DownloadSimple size={17}/> Export case</button></div></div>
     <div className="workbench-grid">
       <aside className="case-list">
         <label htmlFor="case-filter">Review cases</label>
@@ -103,7 +104,7 @@ export function Workbench(){
           {mode==='Compare'&&<Tissue sample={isFocus?'a':'b'} overlay priority/>}
         </div>
         <h3>Source records</h3>
-        <ul className="source-list">{record.sources.map(s=><li key={s.source_id}><b>{s.source_id}</b><span>{s.origin}</span><small>{s.source_at?new Date(s.source_at).toISOString().slice(0,16).replace('T',' ')+' UTC':'Missing'}</small></li>)}</ul>
+        <ul className="source-list">{record.sources.map(s=><li key={s.source_id}><b>{s.source_id}</b><span>{s.origin}</span><small>{s.source_at?new Date(s.source_at).toLocaleString('cs-CZ', {timeZone:'Europe/Prague',dateStyle:'short',timeStyle:'short'})+' (Praha)':'Missing'}</small></li>)}</ul>
       </section>
       <section className="case-decision" aria-label="Reviewer decision">
         <div className="visual-label"><ListBullets size={17}/> Reviewer decision</div>
@@ -125,6 +126,6 @@ export function Workbench(){
 }
 
 export function DemoLanding(){
-  return <><section className="subhero dark"><div className="container split"><div data-reveal="left"><span className="eyebrow">{simulated}</span><h1>Work through a fictional rescan decision.</h1><p>Two scanners, two slides and three alerts. Inspect the sources, reconcile a duplicate, and see what stays open.</p><div className="row-actions"><a className="button bone" href="/demo/rescan-queue" onClick={()=>track('demo_start',{surface:'demo'})}>Start the walkthrough</a><a className="text-link" href="/demo/buyer-account">Simulated buyer account</a></div></div><div data-reveal="right"><EvidencePlate/></div></div></section>
+  return <><section className="subhero dark"><div className="container split"><div data-reveal="left"><FundingNotice/><span className="eyebrow">{simulated}</span><h1>Work through a fictional rescan decision.</h1><p>Two scanners, two slides and three alerts. Inspect the sources, reconcile a duplicate, and see what stays open.</p><div className="row-actions"><a className="button bone" href="/demo/rescan-queue" onClick={()=>track('demo_start',{surface:'demo'})}>Start the walkthrough</a><a className="text-link" href="/demo/buyer-account">Simulated buyer account</a></div></div><div data-reveal="right"><EvidencePlate/></div></div></section>
   <section className="section container"><div className="split"><div><h2>Inspect the recorded outcome.</h2><p>Both the merged focus case and the unresolved coverage case are documented in the example export.</p><a className="button outline" href="/assets/sample-export.json" download>Download sample export</a></div><QueuePreview/></div></section></>;
 }
