@@ -1,0 +1,7 @@
+# Let the React router handle direct requests to application pages on Hostinger.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^[^.]+$ /index.html [L]
+</IfModule>
